@@ -17,8 +17,9 @@ constexpr int LIGHT_THRESHOLD = 2000;
 
 // Arah logika sensor LDR:
 // - false: nilai ADC >= LIGHT_THRESHOLD dianggap TERANG (LDR ke 3.3V, resistor tetap ke GND).
-// - true : nilai ADC <= LIGHT_THRESHOLD dianggap TERANG (LDR ke GND, resistor tetap ke 3.3V).
-constexpr bool LDR_INVERT_LOGIC = false;
+// - true : nilai ADC <= LIGHT_THRESHOLD dianggap TERANG (LDR ke GND, resistor tetap ke 3.3V / modul LDR umum).
+// Diubah ke true agar: GELAP (nilai ADC tinggi) = bulan, TERANG (nilai ADC rendah) = matahari.
+constexpr bool LDR_INVERT_LOGIC = true;
 
 // Jumlah sampel rata-rata untuk menstabilkan pembacaan analog.
 constexpr uint8_t LDR_SAMPLE_COUNT = 10;

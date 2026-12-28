@@ -114,7 +114,7 @@ Contoh payload JSON (angka hanya contoh):
 Parameter yang mudah dikalibrasi saat praktikum:
 
 - **`LIGHT_THRESHOLD`** (default `2000`, rentang ADC `0–4095`) di [include/sensor.h](include/sensor.h).
-- **`LDR_INVERT_LOGIC`** (default `false`: nilai tinggi = `TERANG`; ubah ke `true` jika rangkaian LDR dipasang ke GND dan resistor tetap ke 3.3V) di [include/sensor.h](include/sensor.h).
+- **`LDR_INVERT_LOGIC`** (default `true`: nilai rendah = `TERANG` / matahari, nilai tinggi = `GELAP` / bulan, sesuai rangkaian LDR ke GND dan resistor tetap ke 3.3V atau modul LDR umum; ubah ke `false` jika LDR dipasang ke 3.3V dan resistor tetap ke GND) di [include/sensor.h](include/sensor.h).
 - **`MATRIX_HW_TYPE`** (default `MD_MAX72XX::FC16_HW`) di [include/display.h](include/display.h), dapat diganti ke `GENERIC_HW`, `PAROLA_HW`, atau `ICSTATION_HW` bila simbol tampak terputar/terbalik.
 - **`MQTT_TOPIC_DATA`** (default `sensor/cahaya/data`) dan **`MQTT_PUBLISH_INTERVAL_MS`** (default `2000` ms) di [include/mqtt_handler.h](include/mqtt_handler.h).
 
